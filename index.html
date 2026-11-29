@@ -28,7 +28,12 @@ section{scroll-margin-top:20px}
 .hero h1{margin:0;font-size:clamp(48px,7vw,96px);line-height:.95;letter-spacing:-2px}
 .hero .sub{margin:28px 0 0;font-size:20px;line-height:1.55;color:#DCE4EC;max-width:560px}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
-.next{flex:1 1 340px;text-decoration:none;color:var(--navy);background:#fff;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:16px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.nexts{flex:1 1 340px;display:flex;flex-direction:column;gap:14px}
+.nexts.two .next{padding:20px 24px;gap:12px}
+.nexts.two .cal{width:64px;height:70px}
+.nexts.two .cal b{font-size:28px}
+.nexts.two .next .t{font-size:22px}
+.next{flex:1 1 auto;text-decoration:none;color:var(--navy);background:#fff;border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:16px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
 .next:hover{color:var(--navy)}
 .next[hidden]{display:none}
 .next .top{display:flex;justify-content:space-between;align-items:center}
@@ -186,11 +191,18 @@ section{scroll-margin-top:20px}
     </div>
 
     <!-- „Als Nächstes": es wird die erste Karte gezeigt, deren Enddatum (data-bis) noch nicht vorbei ist -->
+    <div class="nexts">
     <a class="next" href="/weihnachtsmesse/" data-start="2026-11-22" data-bis="2026-11-22">
       <span class="top"><span class="lbl">Als Nächstes</span><span class="when"></span></span>
       <span class="row"><span class="cal"><b>22.</b><small>NOV</small></span>
       <span style="display:flex;flex-direction:column;gap:6px"><span class="t">Marienthaler Weihnachtsmesse</span><span class="d">So., 22.11.2026 · 11–17 Uhr · Ernst-Albers-Str. 16</span></span></span>
       <span class="more">Alle Infos zur Messe →</span>
+    </a>
+    <a class="next" href="/adventskranz2026/" data-start="2026-11-29" data-bis="2026-12-20" hidden>
+      <span class="top"><span class="lbl">Als Nächstes</span><span class="when"></span></span>
+      <span class="row"><span class="cal"><b>29.</b><small>NOV</small></span>
+      <span style="display:flex;flex-direction:column;gap:6px"><span class="t">Der schönste Adventskranz</span><span class="d">Foto-Wettbewerb · Upload bis 14.12., Abstimmung 15.–20.12.</span></span></span>
+      <span class="more">Jetzt mitmachen →</span>
     </a>
     <a class="next" href="/adventskalender-marienthal/" data-start="2026-12-01" data-bis="2026-12-24" hidden>
       <span class="top"><span class="lbl">Als Nächstes</span><span class="when"></span></span>
@@ -198,6 +210,7 @@ section{scroll-margin-top:20px}
       <span style="display:flex;flex-direction:column;gap:6px"><span class="t">Adventskalender Marienthal</span><span class="d">1.–24. Dezember · jeden Abend ein Türchen</span></span></span>
       <span class="more">Zur Karte mit allen 24 Türchen →</span>
     </a>
+    </div>
   </div>
 </section>
 
@@ -310,15 +323,16 @@ section{scroll-margin-top:20px}
 
   /* Abgelaufene Veranstaltungen ausblenden, nächste oben zeigen */
   document.querySelectorAll(".ev[data-bis]").forEach(function(el){ if(day(el.dataset.bis) < today) el.remove(); });
-  var shown = false;
+  var shown = 0;
   document.querySelectorAll(".next").forEach(function(el){
-    if(shown || day(el.dataset.bis) < today){ el.hidden = true; return; }
-    el.hidden = false; shown = true;
+    if(shown >= 2 || day(el.dataset.bis) < today){ el.hidden = true; return; }
+    el.hidden = false; shown++;
     var diff = Math.round((day(el.dataset.start) - today)/864e5), w;
     if(diff > 1) w = "in " + diff + " Tagen"; else if(diff === 1) w = "Morgen"; else if(diff === 0) w = "Heute"; else w = "Läuft gerade";
     el.querySelector(".when").textContent = w;
     if(diff <= 0) el.querySelector(".lbl").textContent = "Jetzt";
   });
+  var nx = document.querySelector(".nexts"); if(nx && shown === 2) nx.classList.add("two");
 
   /* News aus daten/news.json */
   fetch("/daten/news.json", {cache:"no-cache"}).then(function(r){return r.json();}).then(function(list){
