@@ -27,4 +27,6 @@ Beides steht in einfachen Dateien im Ordner `daten/` und lässt sich direkt auf 
 - `daten/aushaenge.json` – Felder: `nr`, `kategorie`, `titel`, `text`, `farbe` (gelb, weiss, rosa, blau), `bis`.
   Keine Namen, Telefonnummern oder Adressen eintragen – Antworten laufen über hallo@marienthal-mittendrin.de.
 
+- `daten/bosseln2027.json` – Platzzähler der Boßeln-Seite: `bezahlt` = Anzahl bezahlter Erwachsener (Zahl, ohne Anführungszeichen), `stand` = Datum `JJJJ-MM-TT`, `max` = 80. Solange `bezahlt` auf `null` steht, zeigt die Seite nur „Maximal 80 Plätze“.
+
 Daten immer im Format `JJJJ-MM-TT` schreiben. Das Meldeformular schickt Einsendungen über Web3Forms an hallo@marienthal-mittendrin.de.
