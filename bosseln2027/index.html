@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marienthaler and Friends – Boßeln 2027 · marienthal mittendrin</title>
+<meta name="description" content="XIX. Marienthaler and Friends – Boßeln am 23.01.2027 ab 13:00 Uhr durch die Wandsbeker Gehölze, danach Grünkohl und Party im Concordia Clubheim. Anmeldung bis 14.01.2027.">
+<meta property="og:title" content="Boßeln in Marienthal – 23. Januar 2027">
+<meta property="og:description" content="Gemeinsam laufen, Spaß haben: Boßeln durch die Wandsbeker Gehölze, Grünkohl und Party. Anmeldung bis 14.01.2027.">
+<meta property="og:image" content="https://marienthal-mittendrin.de/bosseln2027/img/bosseln-header.jpg">
+<meta property="og:type" content="website">
+<style>
+/* Schriften lokal eingebunden (kein Google-Fonts-Abruf, DSGVO-freundlich) – SIL Open Font License */
+@font-face{font-family:"Bricolage Grotesque";src:url(/assets/fonts/bricolage-grotesque-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url(/assets/fonts/bricolage-grotesque-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Caveat";src:url(/assets/fonts/caveat-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Inter";src:url(/assets/fonts/inter-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url(/assets/fonts/inter-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Inter";src:url(/assets/fonts/inter-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+
+/* Farbwelt aus dem Headerbild: Waldgrün, Senfgelb, Holzbraun, Kugelrot, Cremeweiß */
+:root{
+  --green:#1f371f; --green-2:#2b4a2a; --green-3:#3d6138;
+  --yellow:#fdbd28; --yellow-soft:#fff1c9;
+  --wood:#9a4a1b; --red:#a31e1a;
+  --cream:#faf6ec; --paper:#fffdf7; --line:#e4dcc6;
+  --ink:#1f2a1c; --muted:#56624f;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0}
+body{
+  font-family:Inter,system-ui,sans-serif;color:var(--ink);line-height:1.6;font-size:16px;
+  background:
+    radial-gradient(900px 380px at 100% 0%,#f3e3b6 0%,transparent 60%),
+    radial-gradient(700px 360px at 0% 18%,#e9eed9 0%,transparent 60%),var(--cream);
+}
+a{color:var(--green-2)}
+a:hover{color:var(--red)}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+/* Kopf */
+.top{padding:18px 0 0}
+.back{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;text-decoration:none;color:var(--muted)}
+.back:hover{color:var(--green)}
+
+/* Headerbild */
+.banner{margin:16px 0 0;border-radius:20px;overflow:hidden;border:3px solid var(--green);box-shadow:0 18px 44px rgba(31,55,31,.28)}
+.banner img{display:block;width:100%;height:auto}
+
+/* Einstieg */
+.hero{padding:30px 0 6px}
+.eyebrow{margin:0;font-family:Caveat,cursive;font-weight:700;font-size:26px;color:var(--wood);line-height:1}
+h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(30px,5vw,48px);line-height:1.05;letter-spacing:-.5px;color:var(--green);margin:6px 0 12px}
+h1 span{background:linear-gradient(transparent 62%,var(--yellow) 62%,var(--yellow) 92%,transparent 92%);padding:0 4px;margin:0 -4px}
+.lead{font-size:18px;color:#33422f;max-width:660px;margin:0 0 18px}
+
+/* Eckdaten */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;list-style:none;margin:20px 0 0;padding:0}
+.facts li{background:var(--green);color:#fff;border-radius:16px;padding:14px 16px;position:relative}
+.facts small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);font-weight:600}
+.facts b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:19px;line-height:1.2;margin-top:4px}
+.facts span{display:block;font-size:13px;color:#cfe0c9;margin-top:2px}
+
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:22px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;
+  background:var(--yellow);color:var(--green);font:700 16px Inter,sans-serif;text-decoration:none;border:2px solid var(--green);cursor:pointer;
+  box-shadow:0 4px 0 var(--green);transition:transform .12s,box-shadow .12s;
+}
+.btn:hover{color:var(--green);transform:translateY(2px);box-shadow:0 2px 0 var(--green)}
+.btn.ghost{background:transparent;box-shadow:none}
+.btn.ghost:hover{background:var(--yellow-soft);transform:none}
+.btn.off{background:#ece6d2;border-color:#bdb393;color:#6c6648;box-shadow:none;cursor:default}
+.btn.off:hover{transform:none;box-shadow:none;color:#6c6648}
+.status{
+  display:inline-flex;align-items:center;gap:8px;background:var(--yellow-soft);border:1.5px solid var(--yellow);
+  color:var(--green);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600;
+}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--red)}
+
+/* Abschnitte */
+section{padding:44px 0 0}
+h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(24px,3.2vw,32px);line-height:1.1;letter-spacing:-.3px;margin:0 0 6px;color:var(--green)}
+.tag{display:inline-block;transform:rotate(-1.2deg);background:var(--green);color:#fff;padding:2px 14px 4px;border-radius:6px;font-family:Caveat,cursive;font-size:24px;font-weight:700;margin-bottom:8px}
+.sub{color:var(--muted);margin:0 0 18px;max-width:620px}
+
+/* Ablauf */
+.timeline{list-style:none;margin:0;padding:0 0 0 0;position:relative}
+.timeline::before{content:"";position:absolute;left:125px;top:8px;bottom:8px;width:3px;background:repeating-linear-gradient(to bottom,var(--green-3) 0 8px,transparent 8px 14px)}
+.timeline li{display:grid;grid-template-columns:110px 1fr;gap:0 36px;padding:10px 0;position:relative}
+.timeline li::before{content:"";position:absolute;left:118px;top:22px;width:15px;height:15px;border-radius:50%;background:var(--yellow);border:3px solid var(--green)}
+.timeline .time{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:20px;color:var(--wood);line-height:1.2;padding-top:10px;text-align:right}
+.timeline .card{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:14px 18px}
+.timeline h3{margin:0 0 4px;font-family:"Bricolage Grotesque",sans-serif;font-size:19px;line-height:1.2;color:var(--green)}
+.timeline p{margin:0;color:#3d4a39;font-size:15.5px}
+
+/* Preise */
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:14px;list-style:none;margin:0 0 14px;padding:0}
+.prices li{background:var(--paper);border:2px solid var(--green);border-radius:18px;padding:18px 20px;position:relative}
+.prices .amount{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:44px;line-height:1;color:var(--green)}
+.prices .amount small{font-size:26px;margin-left:2px}
+.prices .who{font-weight:600;margin:6px 0 0}
+.prices .note{font-size:14px;color:var(--muted);margin:2px 0 0}
+.info{background:var(--yellow-soft);border:1.5px solid var(--yellow);border-radius:14px;padding:12px 16px;margin:0;font-size:15px}
+
+/* Mitbringen */
+.bring{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.bring li{background:var(--green);color:#fff;border-radius:16px;padding:16px 14px;text-align:center;font-weight:600;line-height:1.3}
+.bring li i{display:block;font-style:normal;font-size:30px;margin-bottom:6px}
+
+/* Anmeldung */
+.stage{background:var(--green);color:#fff;border-radius:22px;padding:clamp(20px,3.5vw,32px);box-shadow:0 18px 44px rgba(31,55,31,.3)}
+.stage h2{color:#fff}
+.stage .sub{color:#cfe0c9}
+.stage a{color:var(--yellow)}
+.stage a:hover{color:#fff}
+.steps{display:grid;gap:14px;list-style:none;margin:0;padding:0;counter-reset:s}
+.steps>li{position:relative;background:var(--green-2);border:1px solid #3f6a3a;border-radius:16px;padding:16px 18px 16px 62px;counter-increment:s}
+.steps>li::before{
+  content:counter(s);position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;
+  background:var(--yellow);color:var(--green);font:800 18px "Bricolage Grotesque",sans-serif;display:grid;place-items:center
+}
+.steps h3{margin:0 0 6px;font-family:"Bricolage Grotesque",sans-serif;font-size:19px;line-height:1.2}
+.steps p{margin:0 0 8px;color:#e2eedd;font-size:15.5px}
+.steps p:last-child{margin-bottom:0}
+.bank{display:grid;gap:10px;margin-top:10px}
+.pay{background:var(--green);border:1px dashed #6b9465;border-radius:12px;padding:12px 14px;font-size:15px}
+.pay b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);margin-bottom:4px}
+.pay dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:0}
+.pay dt{color:#b6ccb0}
+.pay dd{margin:0;font-weight:600;word-break:break-word}
+.iban{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em}
+.copy{margin-top:10px;min-height:38px;padding:0 14px;border-radius:999px;border:1.5px solid var(--yellow);background:transparent;color:var(--yellow);font:600 14px Inter,sans-serif;cursor:pointer}
+.copy:hover{background:var(--yellow);color:var(--green)}
+.warn{margin:14px 0 0;padding:12px 16px;border-radius:14px;background:var(--yellow);color:var(--green);font-weight:600;font-size:15.5px}
+
+/* Absage + Kontakt */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{background:var(--paper);border:1.5px solid var(--line);border-radius:18px;padding:20px}
+.box h2{font-size:24px}
+.box p{margin:0 0 10px;font-size:15.5px;color:#33422f}
+.box p:last-child{margin-bottom:0}
+.contact a{font-weight:600}
+.contact .who{font-weight:600;color:var(--green)}
+
+footer{margin-top:56px;background:var(--green);color:#b9ccb3;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;padding-top:24px;padding-bottom:28px}
+footer a{color:#e3eddf}
+footer a:hover{color:var(--yellow)}
+
+@media (max-width:820px){
+  .facts{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .prices,.two{grid-template-columns:1fr}
+  .timeline::before{left:12px}
+  .timeline li{grid-template-columns:1fr;gap:4px 0;padding:8px 0 8px 40px}
+  .timeline li::before{left:5px;top:14px}
+  .timeline .time{text-align:left;padding-top:0;font-size:18px}
+  .banner{border-radius:14px;border-width:2px}
+  .bring{grid-template-columns:1fr 1fr}
+  .steps>li{padding:16px 14px 16px 54px}
+  .steps>li::before{left:12px}
+  .pay dl{grid-template-columns:1fr;gap:0}
+  .pay dt{font-size:13px;margin-top:8px}
+  .pay dt:first-child{margin-top:0}
+  .iban{font-size:14px}
+  .bring li:last-child{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="/">← marienthal-mittendrin.de</a></div>
+
+  <div class="banner"><img src="img/bosseln-header.jpg" width="1536" height="1024" alt="Boßeln in Marienthal, Januar 2027, durch das Wandsbeker Gehölz: eine hölzerne und eine rote Boßelkugel auf einem herbstlichen Waldweg, daneben ein Wegweiser nach Marienthal und zum Wandsbeker Gehölz und der Spruch „Gemeinsam laufen, Spaß haben!“"></div>
+
+  <header class="hero">
+    <p class="eyebrow">XIX. Ausgabe · Samstag, 23. Januar 2027</p>
+    <h1>Marienthaler and Friends – <span>Boßeln</span></h1>
+    <p class="lead">Gemeinsam durch die Wandsbeker Gehölze, mit Glühwein unterwegs, Grünkohl am Abend und Party bis spät. Gute Freunde sind herzlich willkommen.</p>
+
+    <ul class="facts">
+      <li><small>Wann</small><b>23.01.2027</b><span>ab 13:00 Uhr</span></li>
+      <li><small>Wo</small><b>Wandsbeker Gehölze</b><span>danach Concordia Clubheim</span></li>
+      <li><small>Preis</small><b>47 € / 23 €</b><span>Erwachsene / Kinder unter 15</span></li>
+      <li><small>Anmeldung</small><b>bis 14.01.2027</b><span>max. 80 Erwachsene</span></li>
+    </ul>
+
+    <div class="cta-row">
+      <a class="btn" href="#anmeldung">Jetzt anmelden</a>
+      <span class="status" id="status" role="status">Anmeldung läuft bis 14. Januar 2027</span>
+    </div>
+  </header>
+
+  <section aria-labelledby="ablauf">
+    <span class="tag">So läuft der Tag</span>
+    <h2 id="ablauf">Vom Treffpunkt bis zur Party</h2>
+    <p class="sub">Erst Bewegung an der frischen Luft, dann Grünkohl und Feiern.</p>
+    <ol class="timeline">
+      <li>
+        <div class="time">13:00</div>
+        <div class="card"><h3>Treffen &amp; Start</h3><p>Nachdem sich die einzelnen Gruppen zusammengefunden haben, starten wir direkt mit dem Boßelspaß durch die Wandsbeker Gehölze.</p></div>
+      </li>
+      <li>
+        <div class="time">Unterwegs</div>
+        <div class="card"><h3>Die altbewährte Route</h3><p>Wir bezwingen die Strecke mit möglichst wenigen, aber trotzdem einer realistischen Zahl an Würfen. Versorgt werden wir mit Glühwein, Apfelsaft, Helbing und Fireball.</p></div>
+      </li>
+      <li>
+        <div class="time">Danach</div>
+        <div class="card"><h3>Kaffee &amp; Kuchen</h3><p>Nach erfolgreicher Rückkehr warten Kaffee und Kuchen.</p></div>
+      </li>
+      <li>
+        <div class="time">17:30 – 19:30</div>
+        <div class="card"><h3>Grünkohl im Clubheim</h3><p>Im Concordia Clubheim, Osterkamp 59, 22043 Hamburg. Bier, Wein, Wasser und Softdrinks sind dort bis zum Gong inklusive.</p></div>
+      </li>
+      <li>
+        <div class="time">ab 19:30</div>
+        <div class="card"><h3>Party</h3><p>Die Party startet im Clubheim. Getränke an der Bar laufen ab jetzt auf eigene Rechnung.</p></div>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="preis">
+    <span class="tag">Kosten &amp; Plätze</span>
+    <h2 id="preis">Was kostet es?</h2>
+    <p class="sub">Im Preis ist alles bis zum Gong im Clubheim enthalten.</p>
+    <ul class="prices">
+      <li><div class="amount">47<small>€</small></div><p class="who">Erwachsene</p></li>
+      <li><div class="amount">23<small>€</small></div><p class="who">Kinder unter 15 Jahren</p></li>
+    </ul>
+    <p class="info"><b>Gute Freunde sind herzlich willkommen.</b> Insgesamt gibt es Platz für maximal 80 Erwachsene.</p>
+  </section>
+
+  <section aria-labelledby="mitbringen">
+    <span class="tag">Nicht vergessen</span>
+    <h2 id="mitbringen">Das bringst du mit</h2>
+    <p class="sub">Dann kann nichts schiefgehen.</p>
+    <ul class="bring">
+      <li><i aria-hidden="true">🧥</i>Wetterfeste Kleidung</li>
+      <li><i aria-hidden="true">😄</i>Gute Laune</li>
+      <li><i aria-hidden="true">☕</i>Becher für warme Getränke</li>
+      <li><i aria-hidden="true">🥃</i>Schnapsglas</li>
+      <li><i aria-hidden="true">🛒</i>Bollerwagen, wenn möglich</li>
+    </ul>
+  </section>
+
+  <section id="anmeldung" aria-labelledby="anm-h">
+    <div class="stage">
+      <h2 id="anm-h">Anmeldung bis 14.01.2027</h2>
+      <p class="sub">Zwei Schritte: Formular ausfüllen und bezahlen.</p>
+
+      <ol class="steps">
+        <li>
+          <h3>Formular ausfüllen</h3>
+          <p>Fülle das Anmeldeformular über den QR-Code oder den Link aus.</p>
+          <!-- TODO: Link zum Anmeldeformular eintragen und die Zeile darunter ersetzen durch:
+               <a class="btn" href="HIER-LINK" target="_blank" rel="noopener">Zum Anmeldeformular</a> -->
+          <span class="btn off" aria-disabled="true">Link zum Formular folgt in Kürze</span>
+        </li>
+        <li>
+          <h3>Bezahlen</h3>
+          <p>Per Überweisung oder per PayPal:</p>
+          <div class="bank">
+            <div class="pay">
+              <b>Überweisung</b>
+              <dl>
+                <dt>Empfänger</dt><dd>Moritz Köppen - Boßeln</dd>
+                <dt>IBAN</dt><dd class="iban" id="iban">DE29 5002 4024 3135 9718 31</dd>
+                <dt>Verwendungszweck</dt><dd>Bosseln 2027</dd>
+              </dl>
+              <button type="button" class="copy" id="copy" aria-label="IBAN in die Zwischenablage kopieren">IBAN kopieren</button>
+            </div>
+            <div class="pay">
+              <b>PayPal</b>
+              <dl><dt>An</dt><dd><a href="mailto:bosseln2025@gmail.com">bosseln2025@gmail.com</a></dd></dl>
+            </div>
+          </div>
+        </li>
+      </ol>
+      <p class="warn">Erst mit der Zahlung ist dein Platz sicher.</p>
+    </div>
+  </section>
+
+  <section class="two" aria-label="Absage und Kontakt">
+    <div class="box">
+      <h2>Absagen</h2>
+      <p>Bei einer Absage bis 7 Tage vorher bekommst du dein Geld zurück.</p>
+      <p>Danach musst du selbst für Ersatz sorgen und uns Bescheid geben.</p>
+    </div>
+    <div class="box contact" id="kontakt">
+      <h2>Fragen?</h2>
+      <p class="who">Moritz Köppen und Max Eigen</p>
+      <p>E-Mail: <a href="mailto:bosseln2025@gmail.com">bosseln2025@gmail.com</a><br>
+      Telefon: <a href="tel:+4917621951499">0176 21951499</a></p>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2027 marienthal mittendrin · Hamburg-Marienthal</span>
+    <span><a href="/">Startseite</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* Status je nach Datum */
+  var phasen = [
+    {bis:new Date(2027,0,15,0,0), text:"Anmeldung läuft bis 14. Januar 2027"},
+    {bis:new Date(2027,0,23,0,0), text:"Anmeldung beendet – Boßeln am 23. Januar"},
+    {bis:new Date(2027,0,24,0,0), text:"Heute ist Boßeln! Treffen um 13:00 Uhr"}
+  ];
+  var jetzt = new Date(), text = "Boßeln 2027 ist vorbei – danke fürs Mitmachen!";
+  for(var i=0;i<phasen.length;i++){ if(jetzt < phasen[i].bis){ text = phasen[i].text; break; } }
+  document.getElementById("status").textContent = text;
+
+  /* IBAN kopieren */
+  var btn = document.getElementById("copy"), iban = document.getElementById("iban");
+  btn.addEventListener("click", function(){
+    var wert = iban.textContent.trim();
+    function fertig(ok){
+      btn.textContent = ok ? "Kopiert ✓" : "Bitte manuell kopieren";
+      setTimeout(function(){ btn.textContent = "IBAN kopieren"; }, 2200);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(wert).then(function(){ fertig(true); }, function(){ fertig(false); });
+    } else {
+      var r = document.createRange(); r.selectNodeContents(iban);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      fertig(false);
+    }
+  });
+})();
+</script>
+</body>
+</html>

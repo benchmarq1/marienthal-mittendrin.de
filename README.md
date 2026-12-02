@@ -8,6 +8,7 @@ Nachbarschaftsportal für Hamburg-Marienthal, veröffentlicht über GitHub Pages
 - `adventskalender-marienthal/` – Karte zum Lebendigen Adventskalender (Daten im Block `advent-data` in `index.html`, Positionen über `#admin`)
 - `adventskranz2026/` – Foto-Wettbewerb „Der schönste Adventskranz“ (PollUnit-Einbettung erst nach Klick; Termine im Skript am Seitenende)
 - `weihnachtsmesse/` – Infoseite zur Marienthaler Weihnachtsmesse
+- `bosseln2027/` – Infoseite „Marienthaler and Friends – Boßeln“ am 23.01.2027 (Farbwelt aus dem Headerbild; Link zum Anmeldeformular im Abschnitt „Anmeldung“ eintragen, siehe TODO-Kommentar)
 - `marienthal-news/` – alle News nach Monaten (Startseite zeigt nur die 4 neuesten)
 - `ueber-marienthal/` – Stadtteilgeschichte
 - `impressum/`, `datenschutz/` – Rechtsseiten
