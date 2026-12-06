@@ -94,6 +94,7 @@ section{scroll-margin-top:20px}
 .note h3{margin:12px 0 8px;font-family:Caveat,cursive;font-weight:700;font-size:30px;line-height:1.05;color:#2B2118}
 .note p{margin:0 0 14px;font-size:15px;line-height:1.5;color:#3D3226}
 .note .meta{font-size:13px;color:#6B5A48}
+.note img{display:block;width:100%;height:auto;margin:12px 0;border:6px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .tabs{display:flex;margin:0 -20px;border-top:1.5px dashed rgba(60,45,30,.45)}
 .tabs span{flex:1;height:74px;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-size:10px;color:#4E3F30;border-left:1px dashed rgba(60,45,30,.4);white-space:nowrap;overflow:hidden}
 .tabs span.gone{visibility:hidden}
@@ -383,7 +384,7 @@ section{scroll-margin-top:20px}
       var tabs = ""; for(var k=0;k<6;k++) tabs += '<span>Nr. '+esc(a.nr)+' · hallo@</span>';
       return '<article class="note" style="background:'+(papers[a.farbe]||papers.weiss)+';transform:rotate('+rots[i%rots.length]+'deg)">'+
         '<svg class="pin" width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><ellipse cx="14" cy="27" rx="5" ry="2" fill="rgba(0,0,0,.25)"/><circle cx="13" cy="12" r="10" fill="'+pins[i%pins.length]+'"/><circle cx="9.5" cy="8.5" r="3" fill="rgba(255,255,255,.55)"/></svg>'+
-        '<span class="cat">'+esc(a.kategorie)+'</span><h3>'+esc(a.titel)+'</h3><p>'+esc(a.text)+'</p>'+
+        '<span class="cat">'+esc(a.kategorie)+'</span><h3>'+esc(a.titel)+'</h3>'+(a.bild?'<img src="'+esc(safeUrl(a.bild))+'" alt="'+esc(a.bildtext||a.titel)+'" loading="lazy">':'')+'<p>'+esc(a.text)+'</p>'+
         '<p class="meta">Aushang Nr. '+esc(a.nr)+(a.bis?' · hängt bis '+fmt(a.bis):'')+'</p>'+
         '<div class="tabs" aria-hidden="true">'+tabs+'</div></article>';
     }).join("");

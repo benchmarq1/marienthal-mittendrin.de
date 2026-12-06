@@ -24,7 +24,7 @@ Beides steht in einfachen Dateien im Ordner `daten/` und lässt sich direkt auf 
 
 - `daten/news.json` – Felder: `kategorie` (Baustelle, Mitmachen, Neu, Lesetipp …), `titel`, `text`, `datum`, `bis`,
   optional `link` + `linktext`, `quelle`, `video` + `videotext`, `immerUnten: true` (bleibt am Ende der Liste). Nach dem Datum `bis` verschwindet die Meldung.
-- `daten/aushaenge.json` – Felder: `nr`, `kategorie`, `titel`, `text`, `farbe` (gelb, weiss, rosa, blau), `bis`.
+- `daten/aushaenge.json` – Felder: `nr`, `kategorie`, `titel`, `text`, `farbe` (gelb, weiss, rosa, blau), `bis`, optional `bild` (Pfad, z. B. unter `assets/aushaenge/`) + `bildtext`.
   Keine Namen, Telefonnummern oder Adressen eintragen – Antworten laufen über hallo@marienthal-mittendrin.de.
 
 
