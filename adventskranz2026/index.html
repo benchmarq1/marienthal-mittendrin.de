@@ -142,9 +142,9 @@ footer a:hover{color:var(--gold-soft)}
   <header class="hero">
     <p class="eyebrow">Mitmachen · 29. November bis 20. Dezember 2026</p>
     <h1>Der schönste <span class="gold">Adventskranz</span> in Marienthal</h1>
-    <p class="lead">Wir suchen den schönsten Adventskranz im Viertel. Foto hochladen, die Nachbarschaft stimmt ab – der Adventskranz mit den meisten Stimmen gewinnt.</p>
+    <p class="lead" id="lead">Wir suchen den schönsten Adventskranz im Viertel. Foto hochladen, die Nachbarschaft stimmt ab – der Adventskranz mit den meisten Stimmen gewinnt.</p>
     <div class="cta-row">
-      <a class="btn" href="#mitmachen">Jetzt mitmachen</a>
+      <a class="btn" href="#mitmachen" id="cta">Jetzt mitmachen</a>
       <span class="status" id="status" role="status">Los geht’s am 29. November</span>
     </div>
     <div class="banner"><img src="img/adventskranz-banner.jpg" width="1200" height="630" alt="Illustration eines Adventskranzes mit vier brennenden Kerzen und roter Schleife auf dunkelgrünem Grund mit goldenen Sternen"></div>
@@ -185,7 +185,7 @@ footer a:hover{color:var(--gold-soft)}
   <section id="mitmachen" aria-labelledby="mm-h">
     <div class="stage">
       <h2 id="mm-h">Hochladen &amp; abstimmen</h2>
-      <p class="sub">Hier lädst du dein Foto hoch und stimmst später ab. Beides läuft über den Dienst PollUnit.</p>
+      <p class="sub" id="mm-sub">Hier lädst du dein Foto hoch und stimmst später ab. Beides läuft über den Dienst PollUnit.</p>
 
       <div class="loader" id="loader">
         <p><b>Erst nach deinem Klick</b> wird eine Verbindung zu PollUnit hergestellt. Vorher werden keine Daten dorthin übertragen.</p>
@@ -243,6 +243,20 @@ footer a:hover{color:var(--gold-soft)}
   var jetzt = new Date(), text = "Wettbewerb beendet – danke fürs Mitmachen!";
   for(var i=0;i<phasen.length;i++){ if(jetzt < phasen[i].bis){ text = phasen[i].text; break; } }
   document.getElementById("status").textContent = text;
+
+  /* Texte je nach Phase anpassen (Abstimmung ab 15.12., Ende 21.12. 00:00) */
+  function setze(id, t){ var el = document.getElementById(id); if(el) el.textContent = t; }
+  if(jetzt >= phasen[1].bis && jetzt < phasen[2].bis){
+    setze("lead", "Die Fotos sind eingereicht – jetzt stimmt die Nachbarschaft ab. Der Adventskranz mit den meisten Stimmen gewinnt.");
+    setze("cta", "Jetzt abstimmen");
+    setze("mm-h", "Abstimmen");
+    setze("mm-sub", "Hier siehst du alle Adventskränze und gibst deine Stimme ab. Das läuft über den Dienst PollUnit. Das Hochladen ist nicht mehr möglich.");
+  } else if(jetzt >= phasen[2].bis){
+    setze("lead", "Die Abstimmung ist beendet. Danke an alle, die mitgemacht haben! Den Sieger geben wir hier bekannt.");
+    setze("cta", "Ergebnis ansehen");
+    setze("mm-h", "Die Adventskränze");
+    setze("mm-sub", "Die Abstimmung ist beendet. Hier siehst du alle Adventskränze.");
+  }
 
   /* ---------- Schneefall (Deko) ---------- */
   var snow = document.getElementById("snow");
