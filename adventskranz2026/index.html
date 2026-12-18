@@ -100,7 +100,8 @@ section{padding:36px 0 0}
 .loader p{margin:0 0 14px;color:var(--ink);font-size:14.5px}
 #embed{min-height:320px}
 #embed[hidden]{display:none}
-#embed iframe{width:100%;border:0;display:block}
+/* Galerie: feste Breite 720 px = immer zwei Fotos pro Reihe; auf schmalen Bildschirmen per zoom verkleinert */
+#embed iframe{width:720px!important;max-width:none!important;margin:0 auto!important;border:0;display:block}
 .laden-info{color:var(--ink-muted);font-size:15px;padding:30px 10px;text-align:center}
 
 /* Regeln & Datenschutz */
@@ -280,6 +281,13 @@ footer a:hover{color:var(--gold-soft)}
 
   function hatIframe(){ return box.querySelector("iframe"); }
 
+  /* Galerie immer zweispaltig: iFrame ist 720 px breit und wird bei Bedarf verkleinert */
+  function skalieren(){
+    var f = hatIframe();
+    if(f) f.style.zoom = Math.min(1, box.clientWidth / 720);
+  }
+  window.addEventListener("resize", skalieren);
+
   /* Fallback: schlichter iFrame, falls das offizielle Skript nichts einfügt */
   function manuell(){
     if(hatIframe()) return;
@@ -290,6 +298,7 @@ footer a:hover{color:var(--gold-soft)}
     f.style.height = "min(1100px, 150vh)";
     f.setAttribute("referrerpolicy","strict-origin-when-cross-origin");
     box.appendChild(f);
+    skalieren();
   }
 
   btn.addEventListener("click", function(){
@@ -309,6 +318,7 @@ footer a:hover{color:var(--gold-soft)}
       if(hatIframe()){
         var info = box.querySelector(".laden-info");
         if(info) info.remove();
+        skalieren();
         obs.disconnect();
       }
     }).observe(box, {childList:true, subtree:true});
