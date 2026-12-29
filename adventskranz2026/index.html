@@ -89,6 +89,13 @@ section{padding:36px 0 0}
 .prizes .rank{font-family:"Fraunces",serif;font-weight:700;font-size:24px;color:var(--gold);line-height:1}
 .prizes .rank small{font-family:"Work Sans",sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-left:6px;font-weight:600}
 .prizes p{margin:6px 0 0;font-size:15px}
+/* Ergebnis */
+.winners li{display:flex;flex-direction:column}
+.winners h3{font-family:"Fraunces",serif;font-size:18px;line-height:1.2;margin:10px 0 0}
+.winners .votes{font-size:13px;color:var(--gold-soft);font-weight:600;margin:4px 0 0}
+.winners .desc{color:var(--muted);font-size:14px}
+.winners .prize{margin-top:auto;padding-top:12px;font-size:13.5px;color:var(--text);border-top:1px dashed var(--line)}
+.winners li:first-child{border-color:rgba(245,196,81,.55)}
 
 /* Mitmachen-Feld */
 .stage{background:var(--paper);color:var(--ink);border-radius:20px;padding:clamp(16px,3vw,26px);box-shadow:0 20px 60px rgba(0,0,0,.45)}
@@ -151,6 +158,35 @@ footer a:hover{color:var(--gold-soft)}
     <div class="banner"><img src="img/adventskranz-banner.jpg" width="1200" height="630" alt="Illustration eines Adventskranzes mit vier brennenden Kerzen und roter Schleife auf dunkelgrünem Grund mit goldenen Sternen"></div>
   </header>
 
+  <section id="ergebnis" aria-labelledby="erg-h">
+    <h2 id="erg-h">Die schönsten Adventskränze 2026</h2>
+    <p class="sub">Sieben Adventskränze, 16 Stimmen und ein klares Ergebnis. Herzlichen Glückwunsch an die Gewinner und danke an alle, die mitgemacht und abgestimmt haben!</p>
+    <ul class="prizes winners">
+      <li>
+        <div class="rank">1.<small>Platz</small></div>
+        <h3>„Lila Advent“</h3>
+        <p class="votes">7 Stimmen</p>
+        <p class="desc">Tischkranz mit großen lilafarbenen Kerzen und vielen Glaskugeln in Lila, Pink, Orange und Glitzer.</p>
+        <p class="prize">30-Euro-Gutschein für die Blumenbinderei Hafencity</p>
+      </li>
+      <li>
+        <div class="rank">2.<small>Platz</small></div>
+        <h3>„Hängender Kranz über dem Flügel“</h3>
+        <p class="votes">6 Stimmen</p>
+        <p class="desc">Großer Kranz mit orangefarbenen Kerzen, der an roten Bändern über einem Flügel hängt.</p>
+        <p class="prize">20-Euro-Gutschein für Ristorì da Franco</p>
+      </li>
+      <li>
+        <div class="rank">3.<small>Platz</small></div>
+        <h3>„IMG_4258“</h3>
+        <p class="votes">2 Stimmen</p>
+        <p class="desc">Adventskranz mit dunkelroter Kerze, Tannengrün, goldenen Beeren und Zapfen.</p>
+        <p class="prize">Eine Flasche Geldermann Rosé</p>
+      </li>
+    </ul>
+    <p class="sub" style="margin-top:14px">Wir melden uns persönlich bei den Gewinnern. Alle Adventskränze findest du weiter unten in der Galerie.</p>
+  </section>
+
   <section aria-labelledby="ablauf">
     <h2 id="ablauf">So läuft es ab</h2>
     <p class="sub">Zwei Phasen, damit alle Adventskränze die gleiche Chance haben.</p>
@@ -168,7 +204,7 @@ footer a:hover{color:var(--gold-soft)}
       <li>
         <p class="when">Danach</p>
         <h3>Gewinnen</h3>
-        <p>Der Adventskranz mit den meisten Stimmen gewinnt. Wir melden uns persönlich bei den Gewinnern. Den Sieger geben wir nach Ende der Abstimmung hier bekannt.</p>
+        <p>Der Adventskranz mit den meisten Stimmen gewinnt. Wir melden uns persönlich bei den Gewinnern und geben das Ergebnis hier bekannt.</p>
       </li>
     </ol>
   </section>
@@ -253,10 +289,11 @@ footer a:hover{color:var(--gold-soft)}
     setze("mm-h", "Abstimmen");
     setze("mm-sub", "Hier siehst du alle Adventskränze und gibst deine Stimme ab. Das läuft über den Dienst PollUnit. Das Hochladen ist nicht mehr möglich.");
   } else if(jetzt >= phasen[2].bis){
-    setze("lead", "Die Abstimmung ist beendet. Danke an alle, die mitgemacht haben! Den Sieger geben wir hier bekannt.");
+    setze("lead", "Die Abstimmung ist beendet. Danke an alle, die mitgemacht haben! Hier sind die schönsten Adventskränze 2026.");
     setze("cta", "Ergebnis ansehen");
-    setze("mm-h", "Die Adventskränze");
-    setze("mm-sub", "Die Abstimmung ist beendet. Hier siehst du alle Adventskränze.");
+    var cta = document.getElementById("cta"); if(cta) cta.setAttribute("href", "#ergebnis");
+    setze("mm-h", "Alle Adventskränze");
+    setze("mm-sub", "Die Abstimmung ist beendet. Hier siehst du alle eingereichten Adventskränze.");
   }
 
   /* ---------- Schneefall (Deko) ---------- */
