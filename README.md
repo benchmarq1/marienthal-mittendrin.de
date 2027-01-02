@@ -9,6 +9,7 @@ Nachbarschaftsportal für Hamburg-Marienthal, veröffentlicht über GitHub Pages
 - `adventskranz2026/` – Foto-Wettbewerb „Der schönste Adventskranz“ (PollUnit-Einbettung erst nach Klick; Termine im Skript am Seitenende)
 - `weihnachtsmesse/` – Infoseite zur Marienthaler Weihnachtsmesse
 - `bosseln2027/` – Infoseite „Marienthaler and Friends – Boßeln“ am 23.01.2027 (Farbwelt aus dem Headerbild; Anmeldeformular = Microsoft Forms, QR-Code unter `img/` (führt auf `/bosseln2027/anmeldung/`, dort steht die Weiterleitung zum Formular), Flyer als `bosseln-2027-infos.pdf`)
+- `hauskonzert2027/` – Hauskonzert mit Chansonmanie am 10.02.2027; `anmeldung/` schickt an eine Google-Apps-Script-Web-App (Adresse in `ENDPUNKT`), die die Gästeliste führt, Heike Quack per E-Mail benachrichtigt und die Zahlungsdaten zurückgibt. Skript und Bankdaten liegen in der Google-Tabelle „Hauskonzert 2027 – Gästeliste“, nicht im Repository.
 - `marienthal-news/` – alle News nach Monaten (Startseite zeigt nur die 4 neuesten)
 - `ueber-marienthal/` – Stadtteilgeschichte
 - `impressum/`, `datenschutz/` – Rechtsseiten

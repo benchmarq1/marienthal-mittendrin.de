@@ -1,0 +1,131 @@
+/* Hauskonzert 2027 – Farbwelt aus dem Bühnenfoto: Nachtschwarz, Samtrot, Lampengold.
+   Schriften lokal (SIL Open Font License), kein Google-Fonts-Abruf */
+@font-face{font-family:Limelight;src:url(fonts/limelight-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Jost;src:url(fonts/jost-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Jost;src:url(fonts/jost-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Jost;src:url(fonts/jost-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--nacht:#160a0f;--samt:#3d0c17;--samt-2:#571322;--rouge:#d3202d;--lampe:#f4bd6b;--puder:#fbeae1;--matt:#d9b9ae;--linie:rgba(244,189,107,.28)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--nacht)}
+body{margin:0;font:400 18px/1.6 Jost,system-ui,sans-serif;color:var(--puder);background:var(--nacht)}
+a{color:var(--lampe)}a:hover{color:#fff}
+:focus-visible{outline:3px solid var(--lampe);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+h1,h2{font-family:Limelight,Georgia,serif;font-weight:400;text-wrap:balance}
+h2{font-size:clamp(30px,4.2vw,46px);line-height:1.1;margin:0 0 20px;color:#fff}
+h3{font-size:22px;font-weight:600;line-height:1.25;margin:0;color:#fff}
+p{margin:0 0 16px}
+.back{display:inline-block;padding:10px 0;font-size:16px;text-decoration:none;color:var(--puder)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border:0;border-radius:6px;background:var(--rouge);color:#fff;font:600 18px Jost,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s}
+.btn:hover{background:#ad1521;color:#fff}
+.btn[disabled]{opacity:.65;cursor:progress}
+.btn.hell{background:transparent;border:1.5px solid var(--lampe);color:var(--lampe)}
+.btn.hell:hover{background:var(--lampe);color:var(--nacht)}
+
+/* Bühne */
+.buehne{position:relative;overflow:hidden;background:var(--nacht)}
+.buehne .foto{position:absolute;top:0;right:0;bottom:0;width:66%}
+.buehne .foto img{display:block;width:100%;height:100%;object-fit:cover;object-position:28% 30%}
+.buehne .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--nacht) 2%,rgba(22,10,15,.78) 14%,rgba(22,10,15,.3) 30%,rgba(22,10,15,0) 48%),linear-gradient(0deg,var(--nacht) 0%,rgba(22,10,15,0) 34%)}
+.buehne .wrap{position:relative;padding-top:20px;padding-bottom:150px}
+.buehne .text{max-width:510px;padding-top:72px}
+.wer{margin:0;font-size:20px;font-weight:500;color:var(--lampe)}
+h1{font-size:clamp(58px,8.6vw,112px);line-height:.94;margin:14px 0 24px;color:#fff;text-shadow:0 2px 30px rgba(22,10,15,.7)}
+.buehne .lead{font-size:21px;line-height:1.5;margin-bottom:32px;max-width:440px}
+.knoepfe{display:flex;flex-wrap:wrap;gap:14px}
+
+/* Eintrittskarte */
+.karte{--loch:11px;position:relative;display:grid;grid-template-columns:1fr 250px;color:#2a0d12;filter:drop-shadow(0 18px 30px rgba(0,0,0,.5))}
+.karte>div{background:var(--lampe);padding:28px 34px}
+.karte .abriss span{font-size:16px}
+.karte .haupt{border-radius:10px 0 0 10px;-webkit-mask:radial-gradient(circle var(--loch) at 100% 0,#0000 98%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle var(--loch) at 100% 100%,#0000 98%,#000) 0 100%/100% 51% no-repeat;mask:radial-gradient(circle var(--loch) at 100% 0,#0000 98%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle var(--loch) at 100% 100%,#0000 98%,#000) 0 100%/100% 51% no-repeat}
+.karte .abriss{border-radius:0 10px 10px 0;border-left:2px dashed rgba(42,13,18,.45);display:flex;flex-direction:column;justify-content:center;-webkit-mask:radial-gradient(circle var(--loch) at 0 0,#0000 98%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle var(--loch) at 0 100%,#0000 98%,#000) 0 100%/100% 51% no-repeat;mask:radial-gradient(circle var(--loch) at 0 0,#0000 98%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle var(--loch) at 0 100%,#0000 98%,#000) 0 100%/100% 51% no-repeat}
+.karte dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:16px 30px;margin:0}
+.karte dt{font-size:15px;font-weight:500;color:#6b2a1e}
+.karte dd{margin:0;font-size:22px;font-weight:600;line-height:1.25}
+.karte dd small{display:block;font-size:16px;font-weight:400}
+.karte .abriss .preis{font-family:Limelight,serif;font-size:46px;line-height:1}
+.ueberlappt{position:relative;margin-top:-92px}
+
+section{padding:88px 0 0}
+.zwei{display:grid;grid-template-columns:1.25fr 1fr;gap:72px;align-items:start}
+.programm p{max-width:60ch}
+.programm .gross{font-size:23px;line-height:1.45;color:#fff}
+.trio{list-style:none;margin:0;padding:0;border-top:1px solid var(--linie)}
+.trio li{padding:20px 0;border-bottom:1px solid var(--linie)}
+.trio span{color:var(--matt)}
+
+/* Film */
+.film{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--samt)}
+.film iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.film .vorhang{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:18px;padding:24px;
+  background:radial-gradient(60% 75% at 50% 42%,rgba(244,189,107,.30),transparent 70%),repeating-linear-gradient(90deg,#3d0c17 0,#6a1526 2.6%,#8a1b2e 3.8%,#5c1120 5.4%,#3d0c17 7%)}
+.film .vorhang p{margin:0;max-width:52ch;font-size:16px;line-height:1.5;color:#fff;background:rgba(22,10,15,.72);padding:10px 16px;border-radius:6px}
+.unter{margin:14px 0 0;font-size:16px;color:var(--matt)}
+
+/* Ablauf der Buchung */
+.schritte{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.schritte li{counter-increment:s;border-top:2px solid var(--rouge);padding-top:18px}
+.schritte li::before{content:counter(s);display:block;font:400 40px/1 Limelight,serif;color:var(--lampe);margin-bottom:12px}
+.schritte p{margin:8px 0 0;color:var(--puder)}
+.schluss{margin-top:44px;display:flex;flex-wrap:wrap;gap:18px 28px;align-items:center}
+.schluss p{margin:0;color:var(--matt);max-width:52ch}
+
+/* Anmeldung */
+.kopf{background:radial-gradient(700px 420px at 86% -10%,rgba(211,32,45,.42),transparent 70%),radial-gradient(520px 340px at 62% 0%,rgba(244,189,107,.16),transparent 70%)}
+.kopf .wrap{padding-top:20px}
+.kopf h1{font-size:clamp(42px,6vw,72px);line-height:1;margin:36px 0 14px}
+.kopf .lead{font-size:20px;max-width:56ch;margin-bottom:36px}
+.formular{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:720px;margin-top:48px}
+.formular .breit{grid-column:1/-1}
+.feld label,.feld .lbl{display:block;font-weight:500;margin-bottom:6px;color:#fff}
+.feld input{width:100%;min-height:54px;padding:0 16px;font:400 18px Jost,sans-serif;color:#2a0d12;background:var(--puder);border:2px solid transparent;border-radius:6px}
+.feld input[aria-invalid=true]{border-color:#ff7a70}
+.feld small{display:block;margin-top:6px;font-size:16px;color:var(--matt)}
+.feld .fehler{color:#ffb0a8}
+.zaehler{display:flex;align-items:center;gap:8px}
+.zaehler button{width:54px;height:54px;border-radius:6px;border:1.5px solid var(--lampe);background:transparent;color:var(--lampe);font:500 28px/1 Jost,sans-serif;cursor:pointer}
+.zaehler button:hover{background:var(--lampe);color:var(--nacht)}
+.zaehler input{width:84px;text-align:center;font-weight:600;-moz-appearance:textfield;appearance:textfield}
+.zaehler input::-webkit-inner-spin-button{display:none}
+.ok{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.5}
+.ok input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:var(--rouge)}
+.meldung{margin:0;color:#ffb0a8}
+.meldung:empty{display:none}
+.falle{position:absolute;left:-9999px}
+.zahlen{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:28px 0}
+.zahlen>div{background:var(--samt);border-radius:10px;padding:26px 28px}
+.zahlen dl{margin:14px 0 0}
+.zahlen dt{font-size:16px;color:var(--matt);margin-top:12px}
+.zahlen dd{margin:0;font-size:19px;font-weight:500;color:#fff;overflow-wrap:anywhere}
+.zahlen button{margin-top:20px;min-height:46px;padding:0 20px;font-size:17px}
+
+footer{margin-top:104px;border-top:1px solid var(--linie);font-size:16px;color:var(--matt)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;padding-top:26px;padding-bottom:34px}
+footer a{color:var(--puder)}
+
+@media (max-width:820px){
+  .wrap{padding:0 20px}
+  .buehne .foto{position:relative;width:100%;height:330px;margin-bottom:-90px}
+  .buehne .foto img{object-position:30% 20%}
+  .buehne .foto::after{background:linear-gradient(0deg,var(--nacht) 4%,rgba(22,10,15,0) 60%),linear-gradient(180deg,rgba(22,10,15,.9) 0,rgba(22,10,15,.5) 16%,transparent 32%)}
+  .buehne .wrap{position:static;padding-top:0;padding-bottom:44px}
+  .buehne .back{position:absolute;top:10px;left:20px}
+  .buehne .text{position:relative;padding-top:0}
+  .ueberlappt{margin-top:0}
+  .karte{grid-template-columns:1fr}
+  .karte>div{padding:24px}
+  .karte .haupt{border-radius:10px 10px 0 0;-webkit-mask:radial-gradient(circle var(--loch) at 0 100%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle var(--loch) at 100% 100%,#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle var(--loch) at 0 100%,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle var(--loch) at 100% 100%,#0000 98%,#000) 100% 0/51% 100% no-repeat}
+  .karte .abriss{border-radius:0 0 10px 10px;border-left:0;border-top:2px dashed rgba(42,13,18,.45);-webkit-mask:radial-gradient(circle var(--loch) at 0 0,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle var(--loch) at 100% 0,#0000 98%,#000) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle var(--loch) at 0 0,#0000 98%,#000) 0 0/51% 100% no-repeat,radial-gradient(circle var(--loch) at 100% 0,#0000 98%,#000) 100% 0/51% 100% no-repeat}
+  .karte dl{grid-template-columns:1fr 1fr}
+  .karte dl>div:first-child{grid-column:1/-1}
+  section{padding-top:64px}
+  .zwei,.schritte,.zahlen{grid-template-columns:1fr;gap:36px}
+  .zahlen{gap:16px}
+  .film{aspect-ratio:auto;min-height:290px}
+  .film.laeuft{aspect-ratio:16/9;min-height:0}
+  footer{margin-top:72px}
+}
+@media (max-width:520px){.formular{grid-template-columns:1fr}.btn{width:100%}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}

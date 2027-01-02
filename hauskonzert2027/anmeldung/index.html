@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anmeldung zum Hauskonzert am 10.02.2027 · marienthal mittendrin</title>
+<meta name="description" content="Anmeldung zum Hauskonzert mit Chansonmanie am Mittwoch, 10. Februar 2027, bei Heike und Andreas Quack in Hamburg-Marienthal.">
+<meta property="og:title" content="Anmeldung: Hauskonzert mit Chansonmanie">
+<meta property="og:description" content="Mittwoch, 10. Februar 2027, 19:30 Uhr in Hamburg-Marienthal. Eintritt 23 € pro Person.">
+<meta property="og:image" content="https://marienthal-mittendrin.de/hauskonzert2027/img/vorschau.jpg">
+<link rel="canonical" href="https://marienthal-mittendrin.de/hauskonzert2027/anmeldung/">
+<link rel="stylesheet" href="/hauskonzert2027/stil.css">
+</head>
+<body>
+<main class="kopf"><div class="wrap">
+  <a class="back" href="/hauskonzert2027/">← Zum Hauskonzert</a>
+  <h1 id="titel" tabindex="-1">Plätze reservieren</h1>
+  <p class="lead" id="lead">Melde dich und deine Begleitung an. Danach bekommst du hier die Zahlungsdaten, und mit der Zahlung ist dein Platz verbindlich gebucht.</p>
+
+  <div class="karte">
+    <div class="haupt"><dl>
+      <div><dt>Gast</dt><dd id="k-name">Dein Name</dd></div>
+      <div><dt>Hauskonzert</dt><dd>Mi., 10.02.2027<small>19:30 Uhr, Einlass 19:00 Uhr</small></dd></div>
+      <div><dt>Personen</dt><dd id="k-zahl">1</dd></div>
+    </dl></div>
+    <div class="abriss"><span class="preis" id="k-preis">23 €</span><span id="k-text">für 1 Person</span></div>
+  </div>
+
+  <form class="formular" id="form" novalidate>
+    <div class="feld"><label for="vorname">Vorname</label><input id="vorname" name="vorname" autocomplete="given-name" maxlength="60" required aria-describedby="vorname-f"><small class="fehler" id="vorname-f"></small></div>
+    <div class="feld"><label for="name">Name</label><input id="name" name="name" autocomplete="family-name" maxlength="60" required aria-describedby="name-f"><small class="fehler" id="name-f"></small></div>
+    <div class="feld breit"><label for="email">E-Mail-Adresse</label><input id="email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="email-h email-f"><small id="email-h">Damit Heike dich erreichen kann.</small><small class="fehler" id="email-f"></small></div>
+    <div class="feld breit"><label for="personen">Mit wie vielen Personen kommt ihr?</label>
+      <div class="zaehler"><button type="button" data-schritt="-1" aria-label="Eine Person weniger">−</button><input id="personen" name="personen" type="number" inputmode="numeric" min="1" max="10" value="1" required aria-describedby="personen-h personen-f"><button type="button" data-schritt="1" aria-label="Eine Person mehr">+</button></div>
+      <small id="personen-h">Dich eingerechnet, höchstens 10 pro Anmeldung.</small><small class="fehler" id="personen-f"></small></div>
+    <div class="falle" aria-hidden="true"><label>Bitte leer lassen<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="breit"><label class="ok"><input type="checkbox" name="einwilligung" id="einwilligung" aria-describedby="einwilligung-f"><span>Ich bin einverstanden, dass meine Angaben für die Gästeliste gespeichert und an die Gastgeberin Heike Quack weitergegeben werden. <a href="/datenschutz/#hauskonzert">Datenschutz</a></span></label><div class="feld"><small class="fehler" id="einwilligung-f"></small></div></div>
+    <p class="meldung breit" id="meldung" role="alert"></p>
+    <div class="breit"><button type="submit" class="btn" id="senden">Jetzt anmelden</button></div>
+  </form>
+
+  <div id="fertig" hidden>
+    <div class="zahlen">
+      <div><h3>Überweisung</h3><dl>
+        <dt>Empfängerin</dt><dd id="z-name"></dd><dt>IBAN</dt><dd id="z-iban"></dd><dt>BIC</dt><dd id="z-bic"></dd><dt>Betrag</dt><dd class="z-betrag"></dd><dt>Verwendungszweck</dt><dd class="z-zweck"></dd></dl>
+        <button type="button" class="btn hell" id="kopieren">IBAN kopieren</button></div>
+      <div><h3>PayPal</h3><dl><dt>An</dt><dd id="z-paypal"></dd><dt>Betrag</dt><dd class="z-betrag"></dd><dt>Nachricht</dt><dd class="z-zweck"></dd></dl></div>
+    </div>
+    <p>Am besten gleich bezahlen oder einen Screenshot machen: Diese Seite lässt sich später nicht wieder aufrufen.</p>
+  </div>
+</div></main>
+
+<footer><div class="wrap"><span>© 2027 marienthal mittendrin</span><span><a href="/">Startseite</a> · <a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span></div></footer>
+
+<script>
+(function(){
+  /* Google-Apps-Script-Web-App: schreibt in die Gästeliste, schickt die E-Mail an Heike und liefert die Zahlungsdaten zurück */
+  var ENDPUNKT = "";
+  var PREIS = 23, MAX = 10;
+  var $ = function(id){ return document.getElementById(id); }, form = $("form"), f = form.elements;
+
+  if(new Date() > new Date(2027,1,10,19,30)){
+    $("titel").textContent = "Die Anmeldung ist geschlossen"; $("lead").textContent = "Das Hauskonzert hat schon stattgefunden."; form.hidden = true; return;
+  }
+  if(!ENDPUNKT){
+    $("titel").textContent = "Die Anmeldung öffnet in Kürze"; $("lead").textContent = "Schau bald wieder vorbei. Dann kannst du hier Plätze für das Hauskonzert am 10. Februar 2027 reservieren."; form.hidden = true; document.querySelector(".karte").hidden = true; return;
+  }
+  function zahl(){ var n = parseInt(f.personen.value,10); return n >= 1 && n <= MAX ? n : 0; }
+  function karte(){
+    var n = zahl() || 1, wer = (f.vorname.value.trim() + " " + f.name.value.trim()).trim();
+    $("k-name").textContent = wer || "Dein Name"; $("k-zahl").textContent = n;
+    $("k-preis").textContent = n*PREIS + " €"; $("k-text").textContent = n === 1 ? "für 1 Person" : "für " + n + " Personen";
+  }
+  form.addEventListener("input", function(e){ karte(); if(e.target.id) fehler(e.target.id, ""); });
+  form.querySelectorAll("[data-schritt]").forEach(function(b){ b.addEventListener("click", function(){
+    f.personen.value = Math.min(MAX, Math.max(1, (zahl()||1) + Number(b.dataset.schritt))); fehler("personen",""); karte();
+  }); });
+  function fehler(id, text){ var t = $(id+"-f"); if(!t) return; t.textContent = text; if(text) $(id).setAttribute("aria-invalid","true"); else $(id).removeAttribute("aria-invalid"); }
+  function pruefen(){
+    var liste = [
+      ["vorname", f.vorname.value.trim() ? "" : "Bitte gib deinen Vornamen an."],
+      ["name", f.name.value.trim() ? "" : "Bitte gib deinen Namen an."],
+      ["email", /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim()) ? "" : "Bitte gib eine gültige E-Mail-Adresse an."],
+      ["personen", zahl() ? "" : "Bitte wähle 1 bis " + MAX + " Personen."],
+      ["einwilligung", f.einwilligung.checked ? "" : "Bitte stimme zu, damit wir dich auf die Gästeliste setzen können."]
+    ], erste = null;
+    liste.forEach(function(x){ fehler(x[0], x[1]); if(x[1] && !erste) erste = x[0]; });
+    if(erste) $(erste).focus();
+    return !erste;
+  }
+  form.addEventListener("submit", function(e){
+    e.preventDefault(); $("meldung").textContent = "";
+    if(!pruefen()) return;
+    var b = $("senden"); b.disabled = true; b.textContent = "Wird gesendet …";
+    var d = {vorname:f.vorname.value.trim(), name:f.name.value.trim(), email:f.email.value.trim(), personen:zahl(), website:f.website.value, einwilligung:true};
+    fetch(ENDPUNKT, {method:"POST", body:JSON.stringify(d)}) // ohne Content-Type-Angabe, damit der Browser keine CORS-Vorabfrage schickt
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if(j.ok) return fertig(j, d);
+        $("meldung").textContent = j.meldung || "Das hat nicht geklappt. Bitte versuche es noch einmal.";
+      })
+      .catch(function(){ $("meldung").textContent = "Die Anmeldung konnte nicht gesendet werden. Bitte versuche es noch einmal oder schreib an hallo@marienthal-mittendrin.de."; })
+      .then(function(){ b.disabled = false; b.textContent = "Jetzt anmelden"; });
+  });
+  function fertig(j, d){
+    var z = j.zahlung, alle = function(s,t){ document.querySelectorAll(s).forEach(function(x){ x.textContent = t; }); };
+    if(z){ $("z-name").textContent = z.empfaenger; $("z-iban").textContent = z.iban; $("z-bic").textContent = z.bic; $("z-paypal").textContent = z.paypal; }
+    alle(".z-betrag", j.betrag + " €"); alle(".z-zweck", "Hauskonzert, " + d.personen + (d.personen === 1 ? " Person, " : " Personen, ") + d.vorname + " " + d.name);
+    form.hidden = true; $("fertig").hidden = !z;
+    $("titel").textContent = "Danke, " + d.vorname + "!";
+    $("lead").textContent = "Deine Anmeldung ist bei Heike. Jetzt fehlt nur noch der Eintritt" + (z ? "" : ", die Zahlungsdaten bekommst du von ihr per E-Mail") + ": Mit der Zahlung ist dein Platz verbindlich gebucht und du stehst auf der Gästeliste.";
+    window.scrollTo(0,0); $("titel").focus({preventScroll:true});
+  }
+  $("kopieren").addEventListener("click", function(){
+    var b = this, t = $("z-iban").textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ b.textContent = "Kopiert"; }, function(){ b.textContent = "Bitte von Hand kopieren"; })
+      .then(function(){ setTimeout(function(){ b.textContent = "IBAN kopieren"; }, 2200); });
+  });
+  karte();
+})();
+</script>
+</body>
+</html>
